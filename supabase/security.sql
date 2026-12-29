@@ -21,8 +21,8 @@ create policy "students submit own pending reviews" on public.reviews for insert
 create or replace function public.check_email_domain()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  -- CHANGE THIS to the official student email domain.
-  if lower(split_part(new.email, '@', 2)) <> 'CHANGE-ME.edu.sa' then
+  -- University of Hail students only.
+  if lower(new.email) !~ '^s[0-9]+@uoh\.edu\.sa$' then
     raise exception 'university email required';
   end if;
   return new;
