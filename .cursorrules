@@ -1,0 +1,5 @@
+- Next.js + Supabase app, Arabic RTL UI.
+- Make small, targeted changes. Show a short plan first.
+- Database changes go in a new SQL file under supabase/.
+- Never expose student_id or commit keys.
+- Run npm run build after each task.
